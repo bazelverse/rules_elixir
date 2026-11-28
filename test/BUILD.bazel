@@ -72,6 +72,18 @@ sh_test(
     toolchains = ["@rules_elixir//tools:elixir_vars"],
 )
 
+sh_test(
+    name = "beam_paths_test",
+    size = "small",
+    srcs = ["beam_paths_test.sh"],
+    data = [":ebin"],
+    env = select({
+        "@erlang_config//:erlang_internal": ELIXIR_VARS_ENV_MAP_INTERNAL,
+        "//conditions:default": ELIXIR_VARS_ENV_MAP,
+    }),
+    toolchains = ["@rules_elixir//tools:elixir_vars"],
+)
+
 # Below tests are intentially failing, and checked by
 # .github/workflows/test.yaml
 

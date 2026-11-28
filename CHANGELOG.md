@@ -54,6 +54,14 @@ Adds a third way to supply Elixir: an already-compiled distribution.
   moving a repository between the source and prebuilt paths is a `MODULE.bazel`
   edit and nothing else.
 
+### Fixed
+
+- **Relative paths in compiled modules** (`private/elixir_bytecode.bzl`).
+  `elixirc` expands every source to an absolute path and stores it in the debug
+  info and docs chunks of each `.beam`, so the output changed with the sandbox
+  directory. `elixir_bytecode` now makes those paths relative to the execroot and
+  compiles with `ERL_COMPILER_OPTIONS=deterministic`.
+
 ## 1.2.0
 
 First release from <https://github.com/bazelverse/rules_elixir>.
